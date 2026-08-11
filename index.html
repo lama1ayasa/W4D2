@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام تسجيل المستخدمات والبروفايل</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            girly: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-rose-950 text-rose-100 min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto space-y-8">
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 bg-rose-900/40 border border-pink-500/30 rounded-3xl backdrop-blur-md shadow-lg shadow-pink-950/40">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-400 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-pink-500/30">
+          <i class="fa-solid fa-sparkles"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-pink-100 tracking-wide">لوحة تسجيل العضوات <span class="text-pink-400">✨</span></h1>
+          <p class="text-xs text-pink-300/80">RegEx Validation & OOP Profile System</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 bg-rose-900/60 border border-pink-500/30 px-4 py-2.5 rounded-2xl">
+        <div class="w-3 h-3 rounded-full bg-pink-400 animate-ping"></div>
+        <span class="text-sm font-medium text-pink-200">مجموع العضوات:</span>
+        <span id="totalUsersCount" class="text-lg font-bold text-pink-300 bg-rose-950 px-3 py-0.5 rounded-xl border border-pink-500/30">0</span>
+      </div>
+    </header>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+      <div class="lg:col-span-7 bg-rose-900/30 border border-pink-500/20 rounded-3xl p-6 sm:p-8 shadow-xl backdrop-blur-sm space-y-6">
+        <div class="border-b border-pink-500/20 pb-4">
+          <h2 class="text-xl font-bold text-pink-100 flex items-center gap-2">
+            <i class="fa-solid fa-heart text-pink-400 text-lg"></i>
+            إنشاء حساب جديد
+          </h2>
+          <p class="text-xs text-pink-300/70 mt-1">عبي البيانات للتحقق منها وإنشاء البروفايل الخاص بكِ</p>
+        </div>
+
+        <div id="statusAlert" class="hidden p-4 rounded-2xl text-sm font-medium transition-all duration-300"></div>
+
+        <form id="registrationForm" class="space-y-4" novalidate>
+          
+          <!-- Full Name -->
+          <div>
+            <label class="block text-xs font-semibold text-pink-200 mb-1">الاسم الكامل</label>
+            <div class="relative">
+              <input type="text" id="fullName" placeholder="لمى عيسة"
+                class="w-full bg-rose-950/80 border border-pink-500/30 focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 rounded-2xl px-4 py-2.5 text-sm text-pink-100 placeholder-rose-300/40 outline-none transition duration-200" />
+              <span class="absolute left-3 top-3 text-xs text-pink-400/60 font-mono"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            </div>
+            <p id="nameError" class="text-xs text-rose-300 mt-1 hidden"></p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-pink-200 mb-1">اسم المستخدم (Username)</label>
+              <input type="text" id="username" placeholder="lama_ayasa" 
+                class="w-full bg-rose-950/80 border border-pink-500/30 focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 rounded-2xl px-4 py-2.5 text-sm text-pink-100 placeholder-rose-300/40 outline-none transition duration-200" />
+              <p id="usernameError" class="text-xs text-rose-300 mt-1 hidden"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-pink-200 mb-1">البريد الإلكتروني</label>
+              <input type="email" id="email" placeholder="name@domain.com" 
+                class="w-full bg-rose-950/80 border border-pink-500/30 focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 rounded-2xl px-4 py-2.5 text-sm text-pink-100 placeholder-rose-300/40 outline-none transition duration-200" />
+              <p id="emailError" class="text-xs text-rose-300 mt-1 hidden"></p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-pink-200 mb-1">رقم الهاتف</label>
+              <input type="tel" id="phone" placeholder="0591234567" 
+                class="w-full bg-rose-950/80 border border-pink-500/30 focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 rounded-2xl px-4 py-2.5 text-sm text-pink-100 placeholder-rose-300/40 outline-none transition duration-200" />
+              <p id="phoneError" class="text-xs text-rose-300 mt-1 hidden"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-pink-200 mb-1">كلمة المرور</label>
+              <input type="password" id="password" placeholder="••••••••" 
+                class="w-full bg-rose-950/80 border border-pink-500/30 focus:border-pink-400 focus:ring-2 focus:ring-pink-400/30 rounded-2xl px-4 py-2.5 text-sm text-pink-100 placeholder-rose-300/40 outline-none transition duration-200" />
+              <p id="passwordError" class="text-xs text-rose-300 mt-1 hidden"></p>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-pink-200 mb-2">نوع الحساب (Role)</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3 bg-rose-950/80 border border-pink-500/30 rounded-2xl cursor-pointer hover:border-pink-400/60 transition">
+                <input type="radio" name="userRole" value="User" checked class="accent-pink-500 w-4 h-4" />
+                <span class="text-sm text-pink-100">عضوة (User)</span>
+              </label>
+
+              <label class="flex items-center gap-3 p-3 bg-rose-950/80 border border-pink-500/30 rounded-2xl cursor-pointer hover:border-pink-400/60 transition">
+                <input type="radio" name="userRole" value="Admin" class="accent-pink-500 w-4 h-4" />
+                <span class="text-sm text-pink-100 flex items-center gap-1.5">
+                  <i class="fa-solid fa-crown text-pink-400 text-xs"></i>
+                  مشرفة (Admin)
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-pink-500/20">
+            <button type="submit" 
+              class="flex-1 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-medium py-3 px-4 rounded-2xl shadow-lg shadow-pink-500/25 active:scale-[0.98] transition duration-200 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-heart"></i>
+              تسجيل الحساب
+            </button>
+
+            <button type="button" id="resetBtn"
+              class="bg-rose-900/60 hover:bg-rose-800/60 text-pink-200 font-medium py-3 px-4 rounded-2xl active:scale-[0.98] transition duration-200 border border-pink-500/20">
+              إعادة ضبط
+            </button>
+          </div>
+
+        </form>
+      </div>
+      <div class="lg:col-span-5 space-y-6">
+        <div class="flex items-center justify-between border-b border-pink-500/20 pb-3">
+          <h2 class="text-xl font-bold text-pink-100 flex items-center gap-2">
+            <i class="fa-solid fa-id-card text-pink-400"></i>
+            بطاقات البروفايل
+          </h2>
+          <button id="clearStorageBtn" class="text-xs text-rose-300 hover:text-pink-300 underline transition">
+            مسح LocalStorage
+          </button>
+        </div>
+
+        <div id="profileContainer" class="space-y-4">
+          <div class="bg-rose-900/30 border border-pink-500/20 rounded-3xl p-8 text-center space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-full bg-rose-900/60 border border-pink-500/30 flex items-center justify-center text-pink-300">
+              <i class="fa-solid fa-user-pink text-xl"></i>
+            </div>
+            <p class="text-sm text-pink-200/80">ما في أي حساب مسجل حالياً. عبي البيانات لإنشاء أول بروفايل ✨</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
